@@ -1,0 +1,21 @@
+# MLP Training Configuration
+
+# Data paths
+embedding_file: "path/to/embeddings.h5"
+label_file: "path/to/labels.csv"
+label_col: "label"
+id_col: "id"
+output_dir: "./outputs/mlp_model"
+
+# Model architecture
+hidden_dim: 512
+num_layers: 2
+output_dim: 1
+dropout: 0.1
+
+# Training parameters
+task_type: "classification"  # or "regression"
+batch_size: 32
+epochs: 20
+lr: 0.001
+train_ratio: 0.8

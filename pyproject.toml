@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepprotein"
+version = "0.1.0"
+description = "Deep Learning Toolkit for Protein Sequence Modeling"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "transformers",
+    "numpy",
+    "pandas",
+    "biopython",
+    "pytorch-lightning",
+    "peft",
+    "bitsandbytes",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+    "pyyaml",
+    "hydra-core>=1.3.2",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "h5py>=3.14.0",
+    "isort>=6.1.0",
+    "black>=25.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+    "ruff",
+    "jupyter",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

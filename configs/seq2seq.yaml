@@ -1,0 +1,44 @@
+seed: 42
+task: translation # or mask_filling
+
+model:
+  name: "Rostlab/prot_t5_xl_uniref50"
+  use_lora: true
+  lora_config:
+    r: 32
+    lora_alpha: 32
+    lora_dropout: 0.1
+    target_modules: ["q", "v"] 
+  
+  # Inference specific model settings
+  peft_model_path: null # path/to/checkpoint
+
+data:
+  train_file: "data/train.csv"
+  max_len: 512
+  train_ratio: 0.9
+  num_workers: 4
+  input_col: "meso_sequence"
+  target_col: "therm_sequence"
+  mask_prob: 0.15 # for mask_filling task
+
+training:
+  output_dir: "checkpoints/seq2seq"
+  batch_size: 2
+  epochs: 10
+  lr: 1e-4
+  accumulate_grad_batches: 4
+  fp16: true
+
+# Inference specific settings
+inference:
+  sequence: null # Single sequence string
+  file: null # path to fasta or csv
+  col_name: "meso_sequence" # for csv
+  outputf: "inference_results.csv"
+
+  generation:
+    max_len: 512
+    num_samples: 1
+    do_sample: false
+    temperature: 1.0

@@ -1,0 +1,21 @@
+# DeepProtein Default Configuration
+
+# Model paths (can be overridden by environment variables)
+esm_dir: "/export/kellywang/models/huggingface/hub/esm1b_t33_650M_UR50S"
+protbert_dir: "/export/kellywang/models/huggingface/hub/models--Rostlab--prot_bert/snapshots/3d05bf06e79014892defacad82e0efd06e977ff6/"
+t5_enc_only: "/export/kellywang/models/huggingface/hub/prot_t5_xl_half_uniref50-enc"
+t5_seq2seq: "/export/kellywang/models/prot_t5_xl_uniref50"
+
+# Default model parameters
+default_model: "t5"
+max_seq_length: 512
+batch_size: 32
+learning_rate: 1e-4
+
+# Logging configuration
+log_level: "INFO"
+log_file: "logs/deepprotein.log"
+
+# Data paths
+data_dir: "./data"
+output_dir: "./outputs"

@@ -1,0 +1,29 @@
+defaults:
+  - default
+
+task: regression
+seed: 42
+
+dataset:
+  name: "OGT" # or "Tm"
+  ogt:
+    train_path: "/export/kellywang/dataset/ogt/hotprotein/hotprotein_train.fasta"
+    val_path: "/export/kellywang/dataset/ogt/hotprotein/hotprotein_test.fasta"
+  tm:
+    train_path: "/home/kellywang/project/protein_projects/DeepTM/Data/Tm50Train.csv"
+    val_path: "/home/kellywang/project/protein_projects/DeepTM/Data/Tm50Test.csv"
+  num_workers: 8
+
+model:
+  type: "esm" # or "protbert"
+  # esm_dir is loaded from default.yaml
+
+training:
+  lr: 1e-5
+  batch_size: 8
+  max_epochs: 6
+  accumulate_grad_batches: 8
+  val_only: false
+  load_from_checkpoint: null
+  gradient_clip_val: 1.0
+  precision: "bf16-mixed"

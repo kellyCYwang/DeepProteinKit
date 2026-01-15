@@ -1,0 +1,50 @@
+# Configuration for LLM Finetuning
+defaults:
+  - default
+  - _self_
+
+task: classification
+seed: 42
+
+# Model configuration
+model:
+  name: "facebook/esm2_t33_650M_UR50D" # or "Rostlab/prot_bert"
+  num_labels: 2
+
+# Finetuning method
+finetune:
+  method: "lora"  # "lora" or "full"
+  lora:
+    r: 8
+    alpha: 16
+    target_modules: ["query", "key", "value", "dense"]
+    dropout: 0.1
+    bias: "none"
+
+# Dataset configuration
+dataset:
+  # Option 1: Single file with labels (legacy/standard)
+  train_file: null # "data/train.fasta"
+  val_file: null
+  
+  # Option 2: Positive/Negative FASTA files (binary classification)
+  pos_path: null # "/path/to/pos.fasta"
+  neg_path: null # "/path/to/neg.fasta"
+  
+  # Common
+  train_ratio: 0.9 # Used for splitting if val_file/neg_path not explicit or needed
+  max_length: 512
+  num_workers: 4
+
+# Training parameters
+training:
+  batch_size: 16
+  lr: 1e-4
+  epochs: 10
+  precision: "16-mixed"  # "16-mixed", "bf16-mixed", "32"
+  accelerator: "auto"
+  devices: "auto"
+  output_dir: "outputs/finetune"
+  patience: 3
+  grad_clip: 1.0
+  accumulate_grad_batches: 1

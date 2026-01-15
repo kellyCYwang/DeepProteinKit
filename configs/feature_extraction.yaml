@@ -1,0 +1,13 @@
+# Configuration for Protein Embedding Extraction
+
+# Model configuration
+model: "facebook/esm2_t33_650M_UR50D" 
+device: "cuda"  # "cuda" or "cpu"
+
+# Inference parameters
+batch_size: 16
+pooling: "mean"  # "mean", "cls", or "none"
+
+# Data paths (optional, can be overridden by CLI)
+input: data/test_seqs.fasta
+output: data/test_embeddings.h5

@@ -1,0 +1,32 @@
+seed: 42
+
+model:
+  name: "Rostlab/prot_bert"
+  use_custom_heads: false
+  reprog_config: null # {vocab_size: 30, pad_token_id: 0}
+
+data:
+  type: "fasta" # or "legacy_pickle"
+  train_file: "data/train.fasta"
+  val_file: null # optional
+  train_ratio: 0.9
+  max_len: 512
+  random_mask: true
+  num_workers: 4
+
+training:
+  output_dir: "checkpoints/mlm"
+  batch_size: 8
+  epochs: 5
+  lr: 1e-4
+  accumulate_grad_batches: 4
+  fp16: true
+  val_only: false
+
+# Inference specific
+input:
+  sequence: null # "M G L [MASK] K V L"
+  mask_idx: null
+
+generation:
+  top_k: 5
